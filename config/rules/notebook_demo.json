@@ -1,0 +1,20 @@
+{
+  "program": "notebook_demo",
+  "rules": [
+    {
+      "column": "student_id",
+      "pattern": "^[0-9]{4}$",
+      "message": "student_id must be exactly 4 digits"
+    },
+    {
+      "column": "rawscore",
+      "pattern": "^[01]{5}$",
+      "message": "rawscore must be a 5-digit binary string"
+    },
+    {
+      "column": "test_code",
+      "pattern": "^[A-Z]{3,6}$",
+      "message": "test_code must be uppercase letters"
+    }
+  ]
+}

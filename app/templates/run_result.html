@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Run {{ run.run_id }} | Validation Workbench{% endblock %}
+
+{% block content %}
+<section>
+  <h2>Run Result</h2>
+  <p><strong>Run ID:</strong> {{ run.run_id }}</p>
+  <p><strong>Status:</strong> {{ run.status }}</p>
+  <p><strong>Program:</strong> {{ run.program or "None" }}</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Rows Processed</h3>
+      <p>{{ run.rows_processed }}</p>
+    </div>
+    <div class="card">
+      <h3>Total Mismatches</h3>
+      <p>{{ run.total_mismatches }}</p>
+    </div>
+    <div class="card">
+      <h3>Total Passes</h3>
+      <p>{{ run.total_passes }}</p>
+    </div>
+  </div>
+
+  <p><strong>Input:</strong> {{ run.input_filename }} | <strong>Expected:</strong> {{ run.expected_filename }}</p>
+
+  {% if run.report_csv_path %}
+  <p><a class="btn" href="/api/runs/{{ run.run_id }}/report">Download Discrepancy CSV</a></p>
+  {% endif %}
+
+  <h3>Discrepancy Preview</h3>
+  {% if run.discrepancy_preview %}
+  <table>
+    <thead>
+      <tr>
+        <th>Row</th>
+        <th>Column</th>
+        <th>Actual</th>
+        <th>Expected</th>
+        <th>Issue</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in run.discrepancy_preview %}
+      <tr>
+        <td>{{ row.row_number }}</td>
+        <td>{{ row.column_name }}</td>
+        <td>{{ row.actual_value }}</td>
+        <td>{{ row.expected_value }}</td>
+        <td>{{ row.issue_type }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No discrepancies found.</p>
+  {% endif %}
+</section>
+{% endblock %}

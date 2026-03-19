@@ -1,0 +1,6 @@
+[
+  {"name": "student_id", "start": 0, "end": 10},
+  {"name": "test_code", "start": 10, "end": 20},
+  {"name": "rawscore", "start": 20, "end": 30},
+  {"name": "total_score", "start": 30, "end": 33}
+]

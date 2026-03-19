@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Validation Workbench{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h2>AWS Glue Validation Modernization MVP</h2>
+  <p>Run local validation workflows that parse, transform, compare, and report discrepancies between source and expected datasets.</p>
+  <div class="actions">
+    <a class="btn" href="/runs/new">Create New Validation Run</a>
+    <a class="btn btn-secondary" href="/runs">View Previous Reports</a>
+  </div>
+</section>
+{% endblock %}

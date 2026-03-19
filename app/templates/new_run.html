@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}New Run | Validation Workbench{% endblock %}
+
+{% block content %}
+<section>
+  <h2>New Validation Run</h2>
+  <p>Upload source and expected files to run parsing and validation.</p>
+
+  {% if error %}
+  <div class="alert">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" action="/runs" enctype="multipart/form-data" class="card">
+    <label>
+      Run Name
+      <input type="text" name="run_name" required />
+    </label>
+
+    <label>
+      Input Source File
+      <input type="file" name="input_file" required />
+    </label>
+
+    <label>
+      Expected Values File
+      <input type="file" name="expected_file" required />
+    </label>
+
+    <label>
+      File Type
+      <select name="file_type" required>
+        <option value="csv">CSV</option>
+        <option value="fixed-width">Fixed-width text</option>
+      </select>
+    </label>
+
+    <label>
+      Program Rule Set (optional)
+      <select name="program">
+        <option value="">No regex checks</option>
+        {% for program in programs %}
+        <option value="{{ program }}">{{ program }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>
+      Fixed-width Schema (optional for CSV)
+      <select name="schema_name">
+        <option value="">Select schema</option>
+        {% for schema in schemas %}
+        <option value="{{ schema }}">{{ schema }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <button class="btn" type="submit">Run Validation</button>
+  </form>
+</section>
+{% endblock %}
